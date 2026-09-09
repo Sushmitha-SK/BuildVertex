@@ -1,4 +1,3 @@
-import CTA from "./components/cta";
 import Footer from "./components/footer";
 import Header from "./components/header";
 import HowItWorks from "./components/howItWorks";
@@ -18,8 +17,6 @@ export default function Home() {
       <WhyChooseUs />
       <Projects />
       <MetricWithTestimonials />
-      <CTA />
-
       <Footer />
     </main>
   );

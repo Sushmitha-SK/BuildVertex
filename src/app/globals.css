@@ -5,9 +5,7 @@
   --foreground: #171717;
 }
 
-/* --color-background: #f3f6f1;
-  --color-foreground: #111110;
-  --color-primary: #e87b2c; */
+
 
 @theme inline {
   --color-background: var(--background);
