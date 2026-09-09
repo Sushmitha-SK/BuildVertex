@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import { Inter, Onest, Playfair_Display } from "next/font/google";
 import "./globals.css";
 
@@ -28,7 +27,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`${inter.variable} ${onest.variable} ${playfair.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full flex flex-col">
+        {children}
+      </body>
     </html>
   );
 }
