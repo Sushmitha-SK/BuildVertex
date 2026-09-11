@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { motion, useInView, useSpring, useTransform } from "framer-motion";
+import { motion, useAnimationControls, useInView, useSpring, useTransform } from "framer-motion";
 import { Sparkles, Star } from "lucide-react";
 import { CounterProps } from "@/lib/interface";
 import { backgroundVideo, metrics, testimonials } from "@/lib/data";
@@ -26,11 +26,11 @@ function Counter({ value, suffix }: CounterProps) {
     }, [isInView, spring, value]);
 
     return (
-        <div ref={ref} className="flex justify-center items-baseline gap-[2px]">
-            <motion.span className="text-secondary-foreground text-[52px] font-semibold leading-[58px] tracking-[-1.8px]">
+        <div ref={ref} className="flex justify-center items-baseline gap-0.5">
+            <motion.span className="text-secondary-foreground text-[52px] font-semibold leading-14.5 tracking-[-1.8px]">
                 {display}
             </motion.span>
-            <span className="text-secondary-foreground/40 text-[42px] font-semibold leading-[48px] tracking-[-2px]">
+            <span className="text-secondary-foreground/40 text-[42px] font-semibold leading-12 tracking-[-2px]">
                 {suffix}
             </span>
         </div>
@@ -72,6 +72,22 @@ function MetricCard({
 }
 
 export default function MetricWithTestimonials({ className }: { className?: string }) {
+    const bottomTestimonials = testimonials.slice(1, 4);
+    const duplicatedBottomTestimonials = [...bottomTestimonials, ...bottomTestimonials, ...bottomTestimonials];
+
+    const controls = useAnimationControls();
+
+    useEffect(() => {
+        controls.start({
+            x: ["0%", "-50%"],
+            transition: {
+                duration: 30,
+                repeat: Infinity,
+                ease: "linear",
+            },
+        });
+    }, [controls]);
+
     return (
         <div className={"flex flex-col w-full " + (className || "")}>
             {/* Metrics Section */}
@@ -97,7 +113,8 @@ export default function MetricWithTestimonials({ className }: { className?: stri
                                 transition: { staggerChildren: 0.015 },
                             },
                         }}
-                        className="mt-6 sm:mt-8 w-full max-w-242.5 text-center text-[30px] sm:text-[36px] lg:text-[42px] font-semibold leading-[1.2] sm:leading-[44px] lg:leading-[48px] tracking-[-1.5px] sm:tracking-[-2px]"
+                        className="mt-6 sm:mt-8 w-full max-w-242.5 text-center text-[30px] sm:text-[36px] lg:text-[42px] font-semibold leading-[1.2] 
+                        sm:leading-11 lg:leading-12 tracking-[-1.5px] sm:tracking-[-2px]"
                     >
                         {"Building stronger, delivering faster, and constructing with precision. Let's bring your vision to life together."
                             .split("")
@@ -117,7 +134,8 @@ export default function MetricWithTestimonials({ className }: { className?: stri
                             ))}
                     </motion.h2>
 
-                    <div className="mt-12 sm:mt-16 lg:mt-20 flex flex-col sm:flex-row flex-wrap justify-center lg:justify-start items-center sm:items-start gap-10 sm:gap-x-6 lg:gap-[24px] w-full">
+                    <div className="mt-12 sm:mt-16 lg:mt-20 flex flex-col sm:flex-row flex-wrap justify-center lg:justify-start items-center sm:items-start gap-10 sm:gap-x-6
+                     lg:gap-6 w-full">
                         {metrics.map((metric, index: number) => (
                             <MetricCard
                                 key={index}
@@ -132,93 +150,162 @@ export default function MetricWithTestimonials({ className }: { className?: stri
                 </div>
             </section>
 
-            {/* Testimonials Bento Grid Section */}
+            {/* Testimonials Bento Section (Static Top Card + Moving Bottom Track) */}
             <section className="w-full bg-background py-16 lg:pt-16 lg:pb-32 overflow-hidden flex justify-center">
-                <div className="w-full max-w-[1248px] px-6 lg:px-0 flex flex-col items-center">
+                <div className="w-full max-w-312 px-6 lg:px-0 flex flex-col items-center">
+
+                    {/* Header */}
                     <div className="flex flex-col items-center text-center mb-16">
-                        <div className="inline-flex items-center gap-2 px-3 py-0.5 rounded-full bg-primary/[0.05] border border-primary/10 mb-4">
+                        <div className="inline-flex items-center gap-2 px-3 py-0.5 rounded-full bg-primary/5 border border-primary/10 mb-4">
                             <Star className="w-3.5 h-3.5 text-primary fill-primary" />
                             <span className="text-[14px] font-medium text-primary tracking-tight">Client Stories</span>
                         </div>
 
-                        <h2 className="text-secondary-foreground text-[28px] sm:text-[36px] md:text-[52px] font-semibold leading-tight tracking-tight max-w-[690px] mb-4 lg:mb-6">
-                            Trusted by clients <i className="text-secondary-foreground/40">who build</i> their vision with us
+                        <h2 className="text-secondary-foreground text-[28px] sm:text-[36px] md:text-[52px] font-semibold leading-tight tracking-tight max-w-172.5 mb-4 lg:mb-6">
+                            Trusted by clients <i className="text-secondary-foreground/40 font-playfair">who build</i> their vision with us
                         </h2>
 
-                        <p className="text-secondary-foreground opacity-80 text-[16px] md:text-[18px] leading-[24px] md:leading-[28px] max-w-[576px]">
+                        <p className="text-secondary-foreground opacity-80 text-[16px] md:text-[18px] leading-6 md:leading-7 max-w-xl">
                             See how clients are building their dream projects, staying on schedule, and getting quality craftsmanship with BuildVertes.
                         </p>
                     </div>
 
-                    {/* Bento Grid Layout */}
-                    <div className="grid grid-cols-1 md:grid-cols-3 gap-6 w-full">
-                        {testimonials.map((item, idx) => {
-                            const isFeatured = idx === 0; // Make the first card span wider like a classic bento grid item
-                            return (
-                                <motion.div
-                                    key={item.id}
-                                    initial={{ opacity: 0, y: 20 }}
-                                    whileInView={{ opacity: 1, y: 0 }}
-                                    viewport={{ once: true }}
-                                    transition={{ duration: 0.5, delay: idx * 0.1 }}
-                                    className={`relative flex flex-col justify-between rounded-[24px] md:rounded-[30px] p-[32px] md:p-[40px] overflow-hidden border border-secondary-foreground/[0.08] bg-white/20 backdrop-blur-md shadow-[0_8px_32px_rgba(4,39,24,0.04)] ${isFeatured ? "md:col-span-2 bg-secondary/5" : "md:col-span-1"
-                                        }`}
-                                >
-                                    {isFeatured && (
-                                        <div className="absolute inset-0 z-0">
-                                            <video
-                                                autoPlay
-                                                loop
-                                                muted
-                                                playsInline
-                                                className="w-full h-full object-cover opacity-25"
-                                            >
-                                                <source src={backgroundVideo.src} type="video/mp4" />
-                                            </video>
-                                            <div className="absolute inset-0 bg-gradient-to-t from-background/60 via-background/20 to-transparent" />
+                    {/* Bento Layout Container */}
+                    <div className="flex flex-col gap-6 w-full max-w-312">
+
+                        {/* Static Top Featured Card */}
+                        {testimonials[0] && (
+                            <motion.div
+                                initial={{ opacity: 0, y: 20 }}
+                                whileInView={{ opacity: 1, y: 0 }}
+                                viewport={{ once: true }}
+                                transition={{ duration: 0.5 }}
+                                className="relative w-full rounded-xl overflow-hidden bg-zinc-900 text-white p-8 md:p-12 flex flex-col justify-between min-h-105 shadow-lg shrink-0"
+                            >
+                                <div className="absolute inset-0 z-0">
+                                    <video
+                                        autoPlay
+                                        loop
+                                        muted
+                                        playsInline
+                                        className="w-full h-full object-cover opacity-40"
+                                    >
+                                        <source src={backgroundVideo.src} type="video/mp4" />
+                                    </video>
+                                    <div className="absolute inset-0 bg-linear-to-r from-black/80 via-black/40 to-transparent" />
+                                </div>
+
+                                <div className="relative z-10 flex flex-col items-start max-w-xl gap-6">
+                                    <h3 className="text-[32px] md:text-[42px] font-bold tracking-tight text-white leading-none">
+                                        Real experiences
+                                    </h3>
+
+                                    <div className="flex items-start gap-4">
+                                        <div className="p-3 bg-white/10 backdrop-blur-md rounded-2xl shrink-0 text-white font-serif text-lg leading-none">
+                                            66
                                         </div>
-                                    )}
-
-                                    <div className="relative z-10 flex flex-col h-full justify-between gap-8">
-                                        <p className="text-secondary-foreground text-[16px] md:text-[18px] font-normal leading-[28px] md:leading-[32px]">
-                                            {"\u201c" + item.text + "\u201d"}
+                                        <p className="text-white/90 text-[18px] md:text-[22px] font-normal leading-relaxed">
+                                            &ldquo;{testimonials[0].text}&rdquo;
                                         </p>
+                                    </div>
+                                </div>
 
-                                        <div className="flex items-center gap-4 mt-6">
-                                            <div className="relative w-[48px] h-[48px] rounded-full overflow-hidden border-2 border-white/20 shrink-0">
+                                <div className="relative z-10 flex flex-col sm:flex-row justify-between items-start sm:items-end gap-6 pt-12 mt-auto border-t border-white/10">
+                                    <div className="flex items-center gap-4">
+                                        <div className="relative w-12.5 h-12.5 rounded-full overflow-hidden border-2 border-white/20 shrink-0">
+                                            <Image
+                                                src={testimonials[0].avatar}
+                                                alt={testimonials[0].name}
+                                                fill
+                                                className="object-cover"
+                                            />
+                                        </div>
+                                        <div>
+                                            <p className="font-semibold text-[16px] text-white">
+                                                {testimonials[0].name}
+                                            </p>
+                                            <p className="text-[13px] text-white/60">
+                                                {testimonials[0].role}
+                                            </p>
+                                        </div>
+                                    </div>
+
+                                    <div className="flex gap-6 text-right text-xs tracking-wider uppercase text-white/60">
+                                        <div>
+                                            <span className="block text-white font-medium text-sm">Timeline</span>
+                                            22-Week delivery
+                                        </div>
+                                        <div>
+                                            <span className="block text-white font-medium text-sm">Project</span>
+                                            Elmstone house
+                                        </div>
+                                    </div>
+                                </div>
+                            </motion.div>
+                        )}
+
+                        <div className="relative w-full overflow-hidden flex pt-2">
+                            <div className="absolute left-0 top-0 bottom-0 w-16 bg-linear-to-r from-background to-transparent z-10 pointer-events-none" />
+                            <div className="absolute right-0 top-0 bottom-0 w-16 bg-linear-to-l from-background to-transparent z-10 pointer-events-none" />
+
+                            <motion.div
+                                className="flex gap-6 shrink-0 w-max cursor-grab active:cursor-grabbing"
+                                animate={controls}
+                                onHoverStart={() => controls.stop()}
+                                onHoverEnd={() => {
+                                    controls.start({
+                                        x: ["0%", "-50%"],
+                                        transition: {
+                                            duration: 30,
+                                            repeat: Infinity,
+                                            ease: "linear",
+                                        },
+                                    });
+                                }}
+                                style={{ willChange: "transform" }}
+                            >
+                                {duplicatedBottomTestimonials.map((item, idx) => (
+                                    <div
+                                        key={`${item.id}-${idx}`}
+                                        className="flex flex-col justify-between rounded-xl p-8 bg-secondary border border-secondary-foreground/8 shadow-sm shrink-0 w-87.5 sm:w-91"
+                                    >
+                                        <div className="flex flex-col gap-6">
+                                            <div className="flex items-center gap-1">
+                                                <Star className="w-4 h-4 text-secondary-foreground fill-secondary-foreground" />
+                                                <span className="text-sm font-semibold text-secondary-foreground ml-1">4.8</span>
+                                            </div>
+
+                                            <p className="text-secondary-foreground text-[15px] md:text-[16px] font-normal leading-6.5">
+                                                {item.text}
+                                            </p>
+                                        </div>
+
+                                        <div className="flex items-center gap-3 pt-6 mt-6 border-t border-secondary-foreground/10">
+                                            <div className="relative w-10 h-10 rounded-full overflow-hidden border border-secondary-foreground/10 shrink-0">
                                                 <Image
                                                     src={item.avatar}
                                                     alt={item.name}
                                                     fill
                                                     className="object-cover"
-                                                    sizes="48px"
                                                 />
                                             </div>
                                             <div>
-                                                <p className="font-medium text-[16px] text-secondary-foreground">
+                                                <p className="font-semibold text-[14px] text-secondary-foreground">
                                                     {item.name}
                                                 </p>
-                                                <p className="text-[13px] text-secondary-foreground/70">
+                                                <p className="text-[12px] text-secondary-foreground/60">
                                                     {item.role}
                                                 </p>
                                             </div>
                                         </div>
                                     </div>
-                                </motion.div>
-                            );
-                        })}
+                                ))}
+                            </motion.div>
+                        </div>
+
                     </div>
                 </div>
             </section>
         </div>
     );
 }
-
-
-
-
-
-
-
-
-
