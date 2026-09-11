@@ -3,7 +3,8 @@
 import React, { useState, } from "react";
 import { motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
-import { FeatureCard } from "./featureCard";
+import { metric,} from "@/lib/data";
+import { Counter } from "./counter";
 
 export default function Metrics({ className }: { className?: string }) {
     const [isHovered, setIsHovered] = useState(false);
@@ -24,7 +25,7 @@ export default function Metrics({ className }: { className?: string }) {
                                 transition={{ duration: 0.8, ease: "easeOut" as const }}
                                 className="max-w-[584px] text-[36px] md:text-[52px] font-heading font-semibold leading-[42px] md:leading-[58px] tracking-[-1.2px] md:tracking-[-1.8px] text-[#042718]"
                             >
-                                Driven by quality, defined by <i className="text-[rgba(0,0,0,0.40)]">results</i>
+                                Built on experience. Proven by <i className="text-[rgba(0,0,0,0.40)] font-playfair">results</i>
                             </motion.h1>
 
                             <motion.button
@@ -66,32 +67,64 @@ export default function Metrics({ className }: { className?: string }) {
                             </motion.button>
                         </div>
 
-                        {/* Cards Grid */}
-                        <div className="flex flex-col lg:flex-row gap-[24px]">
-                            <FeatureCard
-                                delay={0.1}
-                                bgColor="#D2DDEA"
-                                brandName="Building Construction"
-                                description="Comprehensive construction services for residential and industrial projects with a focus on durability."
-                                percentage={38}
-                                statLabel="Increase in structural durability and lifespan"
-                            />
-                            <FeatureCard
-                                delay={0.2}
-                                bgColor="#EBE3D2"
-                                brandName="Commercial Renovate"
-                                description="Transforming existing commercial spaces into modern, efficient, and aesthetic environments."
-                                percentage={45}
-                                statLabel="Improvement in space efficiency post-renovation"
-                            />
-                            <FeatureCard
-                                delay={0.3}
-                                bgColor="#D4E5CD"
-                                brandName="Architecture Design"
-                                description="Innovative architectural planning and conceptual design tailored to your specific vision."
-                                percentage={30}
-                                statLabel="Faster concept-to-blueprint turnaround"
-                            />
+           
+                        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-6">
+                            {metric.map((metric, index) => (
+                                <motion.div
+                                    key={metric.label}
+                                    initial={{ opacity: 0, y: 40 }}
+                                    whileInView={{ opacity: 1, y: 0 }}
+                                    viewport={{ once: true, margin: "-80px" }}
+                                    transition={{
+                                        duration: 0.8,
+                                        delay: index * 0.1,
+                                        ease: [0.21, 0.47, 0.32, 0.98],
+                                    }}
+                                    style={{ backgroundColor: metric.bgColor }}
+                                    className="group relative min-h-[420px] overflow-hidden rounded-3xl p-6 md:p-8 flex flex-col justify-between"
+                                >
+                                    {/* Top */}
+                                    <div className="flex items-center justify-between">
+                                        <span className="font-sans text-[12px] md:text-[13px] font-semibold tracking-[0.12em] text-[#042718]/60">
+                                            {metric.eyebrow}
+                                        </span>
+
+                                        <span className="flex h-9 w-9 items-center justify-center rounded-full border border-[#042718]/15 text-sm text-[#042718]/70 transition-transform duration-500 group-hover:rotate-45">
+                                            ↗
+                                        </span>
+                                    </div>
+
+                                    {/* Main metric */}
+                                    <div className="mt-16">
+                                        <h3 className="font-heading text-[64px] md:text-[76px] font-semibold leading-none tracking-[-3px] text-[#042718]">
+                                            <Counter
+                                                value={metric.value}
+                                                suffix={metric.suffix}
+                                            />
+                                        </h3>
+
+                                        <p className="mt-4 font-heading text-[22px] md:text-[24px] font-semibold leading-7 text-[#042718]">
+                                            {metric.label}
+                                        </p>
+
+                                        <p className="mt-4 max-w-[340px] font-sans text-[15px] md:text-[16px] font-normal leading-6 text-[#042718]/65">
+                                            {metric.description}
+                                        </p>
+                                    </div>
+
+                                    {/* Bottom */}
+                                    <div className="mt-10 flex flex-wrap gap-2 border-t border-[#042718]/15 pt-5">
+                                        {metric.highlights.map((highlight) => (
+                                            <span
+                                                key={highlight}
+                                                className="rounded-full border border-[#042718]/15 bg-white/20 px-3 py-1.5 font-sans text-[12px] font-medium text-[#042718]/70"
+                                            >
+                                                {highlight}
+                                            </span>
+                                        ))}
+                                    </div>
+                                </motion.div>
+                            ))}
                         </div>
                     </div>
                 </div>
