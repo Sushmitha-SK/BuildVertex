@@ -1,7 +1,4 @@
 import {
-    ClipboardCheck,
-    Compass,
-    HardHat,
     CheckCircle2,
     LucideIcon,
     Lightbulb,
@@ -9,18 +6,11 @@ import {
     Clock3,
     BadgeCheck,
     Users,
-    Home,
-    Building2,
-    Hammer,
-    ClipboardList,
-    Ruler,
-    PaintBucket,
 } from "lucide-react";
 
 import {
-    ProcessStep,
+    FaqItem,
     Project,
-    ServiceItem,
     Testimonial,
 } from "./interface";
 
@@ -50,6 +40,17 @@ export const backgroundVideo = {
     src: "/background.mp4",
     alt: "Construction site background video",
 };
+
+export const heroServices = [
+    "Residential Construction",
+    "Commercial Construction",
+    "Industrial Development",
+    "Renovation & Remodeling",
+    "Infrastructure Development",
+    "Turnkey Construction",
+    "Interior & Exterior Works",
+    "Project Planning & Management",
+]
 
 
 /* -------------------------------------------------------------------------- */
@@ -99,6 +100,31 @@ export const metric = [
             "Industry knowledge and hands-on expertise brought to every project, big or small.",
         highlights: ["Proven expertise", "Industry insight"],
         bgColor: "#D4E5CD",
+    },
+];
+
+/* -------------------------------------------------------------------------- */
+/* Services                                                                   */
+/* -------------------------------------------------------------------------- */
+
+export const highlights = [
+    {
+        stat: "18+",
+        label: "Years in practice",
+        description:
+            "Two decades spent refining how we plan, build, and hand over spaces our clients trust for the long term.",
+    },
+    {
+        stat: "120+",
+        label: "Disciplines mastered",
+        description:
+            "From structural engineering to interior finishing, every phase is handled in-house by specialists, not subcontracted guesswork.",
+    },
+    {
+        stat: "0",
+        label: "Compromises on quality",
+        description:
+            "Every material, joint, and finish is signed off against our own standard before it ever reaches a client walkthrough.",
     },
 ];
 
@@ -186,70 +212,36 @@ export const benefits: Array<{
 /* Construction Process                                                       */
 /* -------------------------------------------------------------------------- */
 
-export const steps: ProcessStep[] = [
+export const defaultSteps = [
     {
         id: 1,
-        label: "Consultation & site visit",
-        icon: ClipboardCheck,
         heading: "Consultation & Site Assessment",
         subheading:
             "We begin by understanding your vision, requirements, site conditions, and project goals.",
-        list: [
-            "Initial consultation and site visit",
-            "Project feasibility assessment",
-            "Scope, budget, and timeline discussion",
-        ],
-        imgSrc:
-            "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=1200&q=80",
+        bgClass: "bg-[#E6EDE8]", // Soft sage green
     },
     {
         id: 2,
-        label: "Design & planning",
-        icon: Compass,
         heading: "Design & Project Planning",
         subheading:
             "Our team develops a clear plan for your project, from design and documentation to scheduling and preparation.",
-        list: [
-            "Architectural and structural planning",
-            "Detailed project documentation",
-            "Approvals and compliance coordination",
-        ],
-        imgSrc:
-            "https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=1200&q=80",
+        bgClass: "bg-[#EFECE6]", // Soft warm sand/beige
     },
     {
         id: 3,
-        label: "Construction & execution",
-        icon: HardHat,
         heading: "Construction & Execution",
         subheading:
             "Our experienced team brings the plan to life with careful execution, quality materials, and consistent site supervision.",
-        list: [
-            "Experienced construction professionals",
-            "Regular progress monitoring",
-            "Strict quality and safety standards",
-        ],
-        imgSrc:
-            "https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=1200&q=80",
+        bgClass: "bg-[#F2ECE9]", // Soft muted blush/taupe
     },
     {
         id: 4,
-        label: "Final inspection & handover",
-        icon: CheckCircle2,
         heading: "Final Inspection & Handover",
         subheading:
             "Before handover, we carefully inspect the completed work and make sure every detail meets the agreed standards.",
-        list: [
-            "Comprehensive final inspection",
-            "Final corrections and quality checks",
-            "Project handover and support",
-        ],
-        imgSrc:
-            "https://images.unsplash.com/photo-1487958449943-2429e8be8625?auto=format&fit=crop&w=1200&q=80",
+        bgClass: "bg-[#EAEAF3]", // Soft muted lavender/blue-gray
     },
 ];
-
-
 /* -------------------------------------------------------------------------- */
 /* Projects                                                                   */
 /* -------------------------------------------------------------------------- */
@@ -376,5 +368,51 @@ export const testimonials: Testimonial[] = [
         role: "Facilities Director",
         avatar:
             "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=150&h=150&fit=crop",
+    },
+];
+
+/* -------------------------------------------------------------------------- */
+/* FAQ                                                               */
+/* -------------------------------------------------------------------------- */
+export const faqs: FaqItem[] = [
+    {
+        question: "How long does a typical build take, from signing to handover?",
+        answer:
+            "Most residential projects run 4–9 months and commercial builds 8–18 months, depending on scope and site conditions. You'll get a phase-by-phase schedule during planning, with dated milestones we track and report against every week.",
+    },
+    {
+        question: "Do you handle permits, approvals, and inspections?",
+        answer:
+            "Yes. Our team prepares drawings, files the paperwork, and coordinates every inspection with local authorities. You're kept in the loop on status, but you won't need to sit in a permit office yourself.",
+    },
+    {
+        question: "What's actually included in the quoted price?",
+        answer:
+            "Labor, materials, permits, equipment, and site management are itemized in every quote — nothing is bundled into a vague lump sum. Anything not yet decided, like fixture allowances, is flagged clearly so there are no surprises later.",
+    },
+    {
+        question: "What happens if we want to change something mid-build?",
+        answer:
+            "Change requests are common and expected. We document the request, price the impact on cost and schedule, and get your written sign-off before any work proceeds — so the budget never moves without your knowledge.",
+    },
+    {
+        question: "How do you manage quality control and site safety?",
+        answer:
+            "Every phase closes with a checklist sign-off before the next begins, and a site supervisor is on-site daily. All crews follow OSHA-aligned safety protocols, with toolbox talks and equipment checks logged each morning.",
+    },
+    {
+        question: "Is the completed work covered by a warranty?",
+        answer:
+            "Structural work carries a 10-year warranty, and workmanship on finishes is covered for 2 years. Manufacturer warranties on fixtures and systems are transferred directly to you at handover, with documentation filed for your records.",
+    },
+    {
+        question: "Can you build from our architect's existing drawings?",
+        answer:
+            "Absolutely. We regularly build from third-party designs, reviewing them for constructability and code compliance before breaking ground. If you don't have a design team yet, ours can take it from concept through construction drawings.",
+    },
+    {
+        question: "How will we know what's happening on site each week?",
+        answer:
+            "You get a standing weekly update with photos, schedule status, and any decisions pending from you. For active builds, we can also set up site walkthroughs at any milestone you'd like to see in person.",
     },
 ];

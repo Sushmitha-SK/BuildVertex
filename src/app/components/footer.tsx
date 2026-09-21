@@ -13,7 +13,6 @@ import { images } from "@/assets/assets";
 export default function Footer({ className }: { className?: string }) {
     const [isMounted, setIsMounted] = useState(false);
 
-    // Updated Consultation Form State including phone and message
     const [formData, setFormData] = useState({
         name: "",
         email: "",
@@ -100,7 +99,6 @@ ${formData.message || "No additional message provided."}
 
     return (
         <footer className={cn("relative w-full overflow-hidden bg-zinc-950 text-zinc-100 flex flex-col items-center", className)}>
-            {/* Background Video with Rich Dark Overlay */}
             <div className="absolute inset-0 z-0 opacity-30 pointer-events-none">
                 {isMounted && (
                     <video
@@ -113,11 +111,11 @@ ${formData.message || "No additional message provided."}
                         <source src={heroVideo.src} type="video/mp4" />
                     </video>
                 )}
-                <div className="absolute inset-0 bg-gradient-to-t from-zinc-950 via-zinc-950/80 to-zinc-950/40" />
+                <div className="absolute inset-0 bg-linear-to-t from-zinc-950 via-zinc-950/80 to-zinc-950/40" />
             </div>
 
             {/* PRE-FOOTER CTA SECTION WITH FORM */}
-            <div className="relative z-10 w-full max-w-[1280px] px-6 lg:px-12 pt-20 pb-12">
+            <div className="relative z-10 w-full max-w-7xl px-6 lg:px-12 pt-20 pb-12">
                 <motion.div
                     className="relative overflow-hidden rounded-3xl border border-zinc-800/80 bg-zinc-900/60 p-8 sm:p-12 backdrop-blur-xl shadow-2xl"
                     initial="hidden"
@@ -125,11 +123,11 @@ ${formData.message || "No additional message provided."}
                     viewport={{ once: true }}
                     variants={containerVariants}
                 >
-                    <div className="absolute -right-24 -top-24 h-96 w-96 rounded-full bg-[var(--color-primary)]/10 blur-3xl pointer-events-none" />
+                    <div className="absolute -right-24 -top-24 h-96 w-96 rounded-full bg-primary/10 blur-3xl pointer-events-none" />
 
                     <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
                         <div className="lg:col-span-5 flex flex-col gap-4">
-                            <motion.span variants={itemVariants} className="text-xs font-semibold tracking-widest uppercase text-[var(--color-primary)]">
+                            <motion.span variants={itemVariants} className="text-xs font-semibold tracking-widest uppercase text-(--color-primary)">
                                 Free Consultation
                             </motion.span>
                             <motion.h3 variants={itemVariants} className="text-2xl sm:text-4xl font-bold tracking-tight text-zinc-100">
@@ -143,7 +141,7 @@ ${formData.message || "No additional message provided."}
                         <motion.div variants={itemVariants} className="lg:col-span-7 w-full">
                             {isSubmitted ? (
                                 <div className="flex flex-col items-center justify-center p-8 text-center rounded-2xl bg-zinc-950/50 border border-zinc-800">
-                                    <CheckCircle2 className="w-12 h-12 text-[var(--color-primary)] mb-3 animate-bounce" />
+                                    <CheckCircle2 className="w-12 h-12 text-(--color-primary) mb-3 animate-bounce" />
                                     <h4 className="text-lg font-semibold text-zinc-100">Consultation Booked!</h4>
                                     <p className="text-sm text-zinc-400 mt-1 max-w-xs">
                                         Thank you, {formData.name}. We have received your request and will reach out to you shortly.
@@ -153,7 +151,7 @@ ${formData.message || "No additional message provided."}
                                             setIsSubmitted(false);
                                             setFormData({ name: "", email: "", phone: "", service: "Residential", message: "" });
                                         }}
-                                        className="mt-6 text-xs text-[var(--color-primary)] hover:underline cursor-pointer"
+                                        className="mt-6 text-xs text-(--color-primary) hover:underline cursor-pointer"
                                     >
                                         Book another consultation
                                     </button>
@@ -177,7 +175,7 @@ ${formData.message || "No additional message provided."}
                                                 placeholder="John Doe"
                                                 value={formData.name}
                                                 onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                                                className="w-full rounded-xl bg-zinc-900 border border-zinc-800 px-3.5 py-2.5 text-sm text-zinc-100 placeholder:text-zinc-600 focus:outline-none focus:border-[var(--color-primary)] transition-colors"
+                                                className="w-full rounded-xl bg-zinc-900 border border-zinc-800 px-3.5 py-2.5 text-sm text-zinc-100 placeholder:text-zinc-600 focus:outline-none focus:border-(--color-primary) transition-colors"
                                             />
                                         </div>
                                         <div className="flex flex-col gap-1.5">
@@ -189,7 +187,7 @@ ${formData.message || "No additional message provided."}
                                                 placeholder="john@example.com"
                                                 value={formData.email}
                                                 onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                                                className="w-full rounded-xl bg-zinc-900 border border-zinc-800 px-3.5 py-2.5 text-sm text-zinc-100 placeholder:text-zinc-600 focus:outline-none focus:border-[var(--color-primary)] transition-colors"
+                                                className="w-full rounded-xl bg-zinc-900 border border-zinc-800 px-3.5 py-2.5 text-sm text-zinc-100 placeholder:text-zinc-600 focus:outline-none focus:border-(--color-primary) transition-colors"
                                             />
                                         </div>
                                     </div>
@@ -204,7 +202,7 @@ ${formData.message || "No additional message provided."}
                                                 placeholder="+1 (555) 000-0000"
                                                 value={formData.phone}
                                                 onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                                                className="w-full rounded-xl bg-zinc-900 border border-zinc-800 px-3.5 py-2.5 text-sm text-zinc-100 placeholder:text-zinc-600 focus:outline-none focus:border-[var(--color-primary)] transition-colors"
+                                                className="w-full rounded-xl bg-zinc-900 border border-zinc-800 px-3.5 py-2.5 text-sm text-zinc-100 placeholder:text-zinc-600 focus:outline-none focus:border-(--color-primary) transition-colors"
                                             />
                                         </div>
                                         <div className="flex flex-col gap-1.5">
@@ -213,7 +211,7 @@ ${formData.message || "No additional message provided."}
                                                 id="service"
                                                 value={formData.service}
                                                 onChange={(e) => setFormData({ ...formData, service: e.target.value })}
-                                                className="w-full rounded-xl bg-zinc-900 border border-zinc-800 px-3.5 py-2.5 text-sm text-zinc-100 focus:outline-none focus:border-[var(--color-primary)] transition-colors cursor-pointer"
+                                                className="w-full rounded-xl bg-zinc-900 border border-zinc-800 px-3.5 py-2.5 text-sm text-zinc-100 focus:outline-none focus:border-(--color-primary) transition-colors cursor-pointer"
                                             >
                                                 <option value="Residential">Residential Construction</option>
                                                 <option value="Commercial">Commercial Development</option>
@@ -231,14 +229,14 @@ ${formData.message || "No additional message provided."}
                                             placeholder="Tell us a bit about your project or timeline..."
                                             value={formData.message}
                                             onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                                            className="w-full rounded-xl bg-zinc-900 border border-zinc-800 px-3.5 py-2.5 text-sm text-zinc-100 placeholder:text-zinc-600 focus:outline-none focus:border-[var(--color-primary)] transition-colors resize-none"
+                                            className="w-full rounded-xl bg-zinc-900 border border-zinc-800 px-3.5 py-2.5 text-sm text-zinc-100 placeholder:text-zinc-600 focus:outline-none focus:border-(--color-primary) transition-colors resize-none"
                                         />
                                     </div>
 
                                     <button
                                         type="submit"
                                         disabled={isSubmitting}
-                                        className="mt-2 inline-flex items-center justify-center gap-2 rounded-xl bg-[var(--color-primary)] px-6 py-3 text-sm font-semibold text-[var(--color-primary-foreground)] shadow-lg hover:opacity-90 disabled:opacity-50 transition-all group cursor-pointer"
+                                        className="mt-2 inline-flex items-center justify-center gap-2 rounded-xl bg-(--color-primary) px-6 py-3 text-sm font-semibold text-(--color-primary-foreground) shadow-lg hover:opacity-90 disabled:opacity-50 transition-all group cursor-pointer"
                                     >
                                         {isSubmitting ? (
                                             <>
@@ -260,7 +258,7 @@ ${formData.message || "No additional message provided."}
             </div>
 
             {/* FOOTER LINKS & NAVIGATION */}
-            <div className="relative z-10 w-full max-w-[1280px] px-6 lg:px-12 py-16">
+            <div className="relative z-10 w-full max-w-7xl px-6 lg:px-12 py-16">
                 <motion.div
                     className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-12 pb-16 border-b border-zinc-800/60 items-start"
                     initial="hidden"
@@ -291,15 +289,15 @@ ${formData.message || "No additional message provided."}
                         {/* BuildVertex Direct Contact Info */}
                         <motion.div variants={itemVariants} className="flex flex-col gap-3 mt-2 text-sm text-zinc-400">
                             <div className="flex items-center gap-3">
-                                <Phone className="w-4 h-4 text-[var(--color-primary)] shrink-0" />
+                                <Phone className="w-4 h-4 text-(--color-primary) shrink-0" />
                                 <a href="tel:+15551234567" className="hover:text-zinc-200 transition-colors">+1 (555) 123-4567</a>
                             </div>
                             <div className="flex items-center gap-3">
-                                <Mail className="w-4 h-4 text-[var(--color-primary)] shrink-0" />
+                                <Mail className="w-4 h-4 text-(--color-primary) shrink-0" />
                                 <a href="mailto:info@buildvertex.com" className="hover:text-zinc-200 transition-colors">info@buildvertex.com</a>
                             </div>
                             <div className="flex items-start gap-3">
-                                <MapPin className="w-4 h-4 text-[var(--color-primary)] shrink-0 mt-0.5" />
+                                <MapPin className="w-4 h-4 text-(--color-primary) shrink-0 mt-0.5" />
                                 <span>123 Construction Ave, Suite 400, Vertex City, VC 94107</span>
                             </div>
                         </motion.div>
@@ -311,8 +309,8 @@ ${formData.message || "No additional message provided."}
                         <ul className="flex flex-col gap-2.5">
                             {["Residential", "Commercial", "Renovation", "Safety & Compliance"].map((link) => (
                                 <motion.li key={link} variants={itemVariants}>
-                                    <a href="#" className="text-sm text-zinc-400 hover:text-[var(--color-primary)] transition-colors flex items-center gap-1 group">
-                                        <ChevronRight className="w-3.5 h-3.5 text-zinc-600 group-hover:text-[var(--color-primary)] transition-colors" />
+                                    <a href="#" className="text-sm text-zinc-400 hover:text-(--color-primary) transition-colors flex items-center gap-1 group">
+                                        <ChevronRight className="w-3.5 h-3.5 text-zinc-600 group-hover:text-(--color-primary) transition-colors" />
                                         {link}
                                     </a>
                                 </motion.li>
@@ -326,8 +324,8 @@ ${formData.message || "No additional message provided."}
                         <ul className="flex flex-col gap-2.5">
                             {["About Us", "Careers", "Projects", "Contact"].map((link) => (
                                 <motion.li key={link} variants={itemVariants}>
-                                    <a href="#" className="text-sm text-zinc-400 hover:text-[var(--color-primary)] transition-colors flex items-center gap-1 group">
-                                        <ChevronRight className="w-3.5 h-3.5 text-zinc-600 group-hover:text-[var(--color-primary)] transition-colors" />
+                                    <a href="#" className="text-sm text-zinc-400 hover:text-(--color-primary) transition-colors flex items-center gap-1 group">
+                                        <ChevronRight className="w-3.5 h-3.5 text-zinc-600 group-hover:text-(--color-primary) transition-colors" />
                                         {link}
                                     </a>
                                 </motion.li>
@@ -346,7 +344,7 @@ ${formData.message || "No additional message provided."}
                                 { name: "Facebook", icon: FaFacebookF },
                             ].map((social) => (
                                 <motion.li key={social.name} variants={itemVariants}>
-                                    <a href="#" className="text-sm text-zinc-400 hover:text-[var(--color-primary)] transition-colors flex items-center gap-2.5">
+                                    <a href="#" className="text-sm text-zinc-400 hover:text-(--color-primary) transition-colors flex items-center gap-2.5">
                                         <social.icon className="w-4 h-4 text-zinc-500" />
                                         {social.name}
                                     </a>
@@ -370,7 +368,7 @@ ${formData.message || "No additional message provided."}
 
                     <div className="flex items-center gap-1.5">
                         <Globe className="w-3.5 h-3.5 text-zinc-600" />
-                        <span>Designed by <a href="https://uicrafted-web.vercel.app/" target="_blank" className="text-zinc-400 hover:text-[var(--color-primary)] transition-colors">UI Crafted</a></span>
+                        <span>Designed by <a href="https://uicrafted-web.vercel.app/" target="_blank" className="text-zinc-400 hover:text-(--color-primary) transition-colors">UI Crafted</a></span>
                     </div>
                 </div>
             </div>

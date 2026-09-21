@@ -1,5 +1,7 @@
 import { Inter, Onest, Playfair_Display } from "next/font/google";
 import "./globals.css";
+import { Metadata } from "next";
+import SmoothScrollProvider from "./components/smoothScrollProvider";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -20,6 +22,12 @@ const playfair = Playfair_Display({
   style: ["italic"],
 });
 
+export const metadata: Metadata = {
+  title: "BuildVertex",
+  description:
+    "BuildVertex is a trusted construction company delivering high-quality residential and commercial projects with expert craftsmanship, precision, and a commitment to excellence.",
+};
+
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
@@ -28,7 +36,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${inter.variable} ${onest.variable} ${playfair.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
-        {children}
+        <SmoothScrollProvider>{children}</SmoothScrollProvider>
       </body>
     </html>
   );
