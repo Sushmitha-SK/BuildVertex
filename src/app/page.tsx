@@ -1,12 +1,13 @@
 import About from "./components/about";
+import Faq from "./components/faq";
 import Footer from "./components/footer";
 import Header from "./components/header";
 import HowItWorks from "./components/howItWorks";
-import Integration from "./components/integration";
 import MetricWithTestimonials from "./components/metriceswithTestimonials";
 import Metrics from "./components/metrics";
 import Projects from "./components/projects";
-import ServicesPage from "./components/services";
+import ScrollImageRadius from "./components/scrollImageRadius";
+import Services from "./components/services";
 import WhyChooseUs from "./components/whyChoseUs";
 
 export default function Home() {
@@ -15,11 +16,13 @@ export default function Home() {
       <Header />
       <Metrics />
       <About />
-      <ServicesPage />
+      <ScrollImageRadius />
+      <Services />
       <WhyChooseUs />
       <Projects />
       <HowItWorks />
       <MetricWithTestimonials />
+      <Faq />
       <Footer />
     </main>
   );

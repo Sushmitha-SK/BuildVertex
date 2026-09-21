@@ -4,6 +4,7 @@ import React, { useRef, useState } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { Sparkles, ArrowUpRight, MapPin } from "lucide-react";
 import { projects } from "@/lib/data";
+import Image from "next/image";
 
 type Project = (typeof projects)[number];
 
@@ -26,14 +27,15 @@ function ProjectCard({
     const scale = useTransform(scrollYProgress, [0, 1], [1, targetScale]);
 
     return (
-        <div
+        <section
             ref={ref}
             className="h-[70vh] md:h-[80vh] sticky top-24 md:top-32 flex items-center"
             style={{ top: `${96 + index * 28}px` }}
+            id="projects"
         >
             <motion.div
                 style={{ scale }}
-                className="w-full rounded-md sm:rounded-md border border-secondary-foreground/10 bg-white/70 backdrop-blur-md shadow-[0_8px_32px_rgba(4,39,24,0.06)] p-5 sm:p-7 md:p-8 origin-top"
+                className="w-full rounded-2xl border border-secondary-foreground/10 bg-white/70 backdrop-blur-md shadow-[0_8px_32px_rgba(4,39,24,0.06)] p-5 sm:p-7 md:p-8 origin-top"
             >
                 <div className="flex items-center justify-between gap-4 flex-wrap mb-6 md:mb-8">
                     <div className="flex items-center gap-4 sm:gap-6 flex-wrap">
@@ -64,17 +66,17 @@ function ProjectCard({
                     </button>
                 </div>
 
-                <div className="relative w-full h-55 sm:h-80 md:h-105 rounded-md sm:md overflow-hidden">
-                    <img
+                <div className="relative w-full h-55 sm:h-80 md:h-105 rounded-xl overflow-hidden">
+                    <Image
                         src={project.image}
                         alt={project.title}
-                        loading="lazy"
-                        className="w-full h-full object-cover"
-                        referrerPolicy="no-referrer"
+                        fill
+                        sizes="(max-width: 640px) 100vw, (max-width: 1024px) 90vw, 1200px"
+                        className="object-cover"
                     />
                 </div>
             </motion.div>
-        </div>
+        </section>
     );
 }
 
@@ -86,17 +88,18 @@ export default function FeaturedProjects({ className }: { className?: string }) 
             <div className="w-full max-w-360 px-6 lg:px-24">
                 <div className="w-full max-w-312 mx-auto">
 
-                    {/* Header */}
                     <div className="flex flex-col items-start mb-12 md:mb-16">
                         <motion.div
                             initial={{ opacity: 0, y: 10 }}
                             whileInView={{ opacity: 1, y: 0 }}
                             viewport={{ once: true }}
                             transition={{ duration: 0.5 }}
-                            className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-secondary border border-primary/15 mb-6"
+                            className="inline-flex items-center gap-2 px-1 py-1 rounded-full mb-6"
                         >
-                            <Sparkles className="w-4 h-4 text-primary fill-primary" />
-                            <span className="text-primary text-[14px] font-medium font-sans">Featured Projects</span>
+
+                            <span className="text-xs font-bold uppercase tracking-[0.25em] text-primary">
+                                Featured Projects
+                            </span>
                         </motion.div>
 
                         <motion.h2

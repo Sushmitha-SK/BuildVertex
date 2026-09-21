@@ -14,16 +14,15 @@ export default function Metrics({ className }: { className?: string }) {
             <section
                 className={"w-full bg-background py-20 lg:py-32 flex justify-center " + (className || "")}
             >
-                <div className="w-full max-w-[1440px] px-6 lg:px-[96px]">
-                    <div className="w-full max-w-[1248px] mx-auto">
-                        {/* Header Row */}
-                        <div className="flex flex-col md:flex-row md:justify-between md:items-end mb-10 md:mb-[64px] gap-8">
+                <div className="w-full max-w-360 px-6 lg:px-24">
+                    <div className="w-full max-w-312 mx-auto">
+                        <div className="flex flex-col md:flex-row md:justify-between md:items-end mb-10 md:mb-16 gap-8">
                             <motion.h1
                                 initial={{ opacity: 0, x: -30 }}
                                 whileInView={{ opacity: 1, x: 0 }}
                                 viewport={{ once: true }}
                                 transition={{ duration: 0.8, ease: "easeOut" as const }}
-                                className="max-w-[584px] text-[36px] md:text-[52px] font-heading font-semibold leading-[42px] md:leading-[58px] tracking-[-1.2px] md:tracking-[-1.8px] text-[#042718]"
+                                className="max-w-146 text-[36px] md:text-[52px] font-heading font-semibold leading-10.5 md:leading-14.5 tracking-[-1.2px] md:tracking-[-1.8px] text-[#042718]"
                             >
                                 Built on experience. Proven by <i className="text-[rgba(0,0,0,0.40)] font-playfair">results</i>
                             </motion.h1>
@@ -45,14 +44,14 @@ export default function Metrics({ className }: { className?: string }) {
                                     x: { duration: 0.8 },
                                 }}
                                 whileTap={{ scale: 0.98 }}
-                                className="flex items-center h-[56px] min-w-fit w-max bg-primary rounded-full group cursor-pointer transition-colors 
-                                duration-300 hover:bg-primary overflow-hidden gap-[12px]"
+                                className="flex items-center h-14 min-w-fit w-max bg-primary rounded-full group cursor-pointer transition-colors 
+                                duration-300 hover:bg-primary overflow-hidden gap-3"
                             >
                                 <motion.div
                                     layout="position"
                                     style={{ order: isHovered ? 2 : 1 } as React.CSSProperties}
                                     transition={{ type: "spring" as const, stiffness: 400, damping: 35 }}
-                                    className="font-sans text-[18px] font-medium leading-[28px] text-white whitespace-nowrap"
+                                    className="font-sans text-[18px] font-medium leading-7 text-white whitespace-nowrap"
                                 >
                                     Try for Free
                                 </motion.div>
@@ -60,9 +59,9 @@ export default function Metrics({ className }: { className?: string }) {
                                     layout="position"
                                     style={{ order: isHovered ? 1 : 2 } as React.CSSProperties}
                                     transition={{ type: "spring" as const, stiffness: 400, damping: 35 }}
-                                    className="w-[40px] h-[40px] bg-white rounded-full flex items-center justify-center shrink-0"
+                                    className="w-10 h-10 bg-white rounded-full flex items-center justify-center shrink-0"
                                 >
-                                    <ArrowUpRight className="w-[16px] h-[16px] text-foreground" />
+                                    <ArrowUpRight className="w-4 h-4 text-foreground" />
                                 </motion.div>
                             </motion.button>
                         </div>
@@ -81,9 +80,8 @@ export default function Metrics({ className }: { className?: string }) {
                                         ease: [0.21, 0.47, 0.32, 0.98],
                                     }}
                                     style={{ backgroundColor: metric.bgColor }}
-                                    className="group relative min-h-[420px] overflow-hidden rounded-3xl p-6 md:p-8 flex flex-col justify-between"
+                                    className="group relative min-h-105 overflow-hidden rounded-3xl p-6 md:p-8 flex flex-col justify-between"
                                 >
-                                    {/* Top */}
                                     <div className="flex items-center justify-between">
                                         <span className="font-sans text-[12px] md:text-[13px] font-semibold tracking-[0.12em] text-[#042718]/60">
                                             {metric.eyebrow}
@@ -94,7 +92,6 @@ export default function Metrics({ className }: { className?: string }) {
                                         </span>
                                     </div>
 
-                                    {/* Main metric */}
                                     <div className="mt-16">
                                         <h3 className="font-heading text-[64px] md:text-[76px] font-semibold leading-none tracking-[-3px] text-[#042718]">
                                             <Counter
@@ -107,12 +104,11 @@ export default function Metrics({ className }: { className?: string }) {
                                             {metric.label}
                                         </p>
 
-                                        <p className="mt-4 max-w-[340px] font-sans text-[15px] md:text-[16px] font-normal leading-6 text-[#042718]/65">
+                                        <p className="mt-4 max-w-85 font-sans text-[15px] md:text-[16px] font-normal leading-6 text-[#042718]/65">
                                             {metric.description}
                                         </p>
                                     </div>
-
-                                    {/* Bottom */}
+                                    
                                     <div className="mt-10 flex flex-wrap gap-2 border-t border-[#042718]/15 pt-5">
                                         {metric.highlights.map((highlight) => (
                                             <span

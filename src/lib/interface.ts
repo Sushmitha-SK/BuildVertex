@@ -86,3 +86,8 @@ export interface Project {
     location: string;
     image: string;
 }
+
+export interface FaqItem {
+    question: string;
+    answer: string;
+}

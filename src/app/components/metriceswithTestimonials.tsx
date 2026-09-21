@@ -56,15 +56,16 @@ function MetricCard({
             whileInView={{ y: 0, opacity: 1 }}
             viewport={{ once: true }}
             transition={{ duration: 0.8, delay }}
-            className="flex flex-col items-start w-full sm:w-[400px]"
+            className="group flex flex-col items-center text-center w-full sm:w-70"
         >
-            <div className="flex flex-col items-start w-full sm:w-[294px] p-[20px_24px] gap-2.5 rounded-[24px] bg-white/40 backdrop-blur-md border border-white/20 shadow-[0_8px_32px_rgba(4,39,24,0.06)]">
+            <div className="flex flex-col items-center w-full p-[28px_24px] gap-2.5 rounded-3xl bg-white/50 backdrop-blur-md ">
                 <Counter value={number} suffix={suffix} />
-                <p className="text-secondary-foreground text-[18px] font-medium leading-[28px]">
+                <div className="w-8 h-0.5 rounded-full bg-primary/30 my-1" />
+                <p className="text-secondary-foreground text-[18px] font-medium leading-7">
                     {title}
                 </p>
             </div>
-            <p className="mt-4 text-secondary-foreground text-[16px] font-normal leading-[24px] tracking-[-0.3px] opacity-80 line-clamp-2 pr-[20px]">
+            <p className="mt-4 text-secondary-foreground text-[15px] font-normal leading-6 tracking-[-0.3px] opacity-70 max-w-70">
                 {description}
             </p>
         </motion.div>
@@ -90,17 +91,17 @@ export default function MetricWithTestimonials({ className }: { className?: stri
 
     return (
         <div className={"flex flex-col w-full " + (className || "")}>
-            {/* Metrics Section */}
             <section className="w-full bg-white py-16 lg:pt-32 lg:pb-16 overflow-hidden flex justify-center">
                 <div className="w-full max-w-312 px-6 lg:px-0 flex flex-col items-center">
                     <motion.div
                         initial={{ y: 10, opacity: 0 }}
                         whileInView={{ y: 0, opacity: 1 }}
                         viewport={{ once: true }}
-                        className="flex items-center gap-2 px-4 py-1.5 rounded-full bg-secondary border border-secondary-foreground/8"
+                        className="flex items-center gap-2 px-4 py-1.5 "
                     >
-                        <Sparkles size={14} strokeWidth={3} className="text-primary" />
-                        <span className="text-sm font-medium text-primary">Our Track Record</span>
+                        <span className="text-xs font-bold uppercase tracking-[0.25em] text-primary">
+                            Our Track Record
+                        </span>
                     </motion.div>
 
                     <motion.h2
@@ -134,8 +135,7 @@ export default function MetricWithTestimonials({ className }: { className?: stri
                             ))}
                     </motion.h2>
 
-                    <div className="mt-12 sm:mt-16 lg:mt-20 flex flex-col sm:flex-row flex-wrap justify-center lg:justify-start items-center sm:items-start gap-10 sm:gap-x-6
-                     lg:gap-6 w-full">
+                    <div className="mt-12 sm:mt-16 lg:mt-20 flex flex-col sm:flex-row flex-wrap justify-center items-center gap-10 sm:gap-x-8 lg:gap-x-10">
                         {metrics.map((metric, index: number) => (
                             <MetricCard
                                 key={index}
@@ -150,15 +150,13 @@ export default function MetricWithTestimonials({ className }: { className?: stri
                 </div>
             </section>
 
-            {/* Testimonials Bento Section (Static Top Card + Moving Bottom Track) */}
             <section className="w-full bg-background py-16 lg:pt-16 lg:pb-32 overflow-hidden flex justify-center">
                 <div className="w-full max-w-312 px-6 lg:px-0 flex flex-col items-center">
-
-                    {/* Header */}
                     <div className="flex flex-col items-center text-center mb-16">
-                        <div className="inline-flex items-center gap-2 px-3 py-0.5 rounded-full bg-primary/5 border border-primary/10 mb-4">
-                            <Star className="w-3.5 h-3.5 text-primary fill-primary" />
-                            <span className="text-[14px] font-medium text-primary tracking-tight">Client Stories</span>
+                        <div className="inline-flex items-center gap-2 px-3 py-0.5 rounded-full mb-6">
+                            <span className="text-xs font-bold uppercase tracking-[0.25em] text-primary">
+                                Client Stories
+                            </span>
                         </div>
 
                         <h2 className="text-secondary-foreground text-[28px] sm:text-[36px] md:text-[52px] font-semibold leading-tight tracking-tight max-w-172.5 mb-4 lg:mb-6">
@@ -170,10 +168,8 @@ export default function MetricWithTestimonials({ className }: { className?: stri
                         </p>
                     </div>
 
-                    {/* Bento Layout Container */}
                     <div className="flex flex-col gap-6 w-full max-w-312">
 
-                        {/* Static Top Featured Card */}
                         {testimonials[0] && (
                             <motion.div
                                 initial={{ opacity: 0, y: 20 }}
@@ -309,3 +305,4 @@ export default function MetricWithTestimonials({ className }: { className?: stri
         </div>
     );
 }
+
